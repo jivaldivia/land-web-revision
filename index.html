@@ -262,19 +262,9 @@ header.solid{background:rgba(17,17,17,.94);border-bottom-color:var(--linea-d)}
 .ct-side .lbl{margin:0 0 14px;color:#3D3A35}
 .ct-side .routes a{grid-template-columns:1fr 44px;gap:4px 16px;padding:18px 0}.ct-side .routes span{grid-column:1}.ct-side .routes b{grid-column:1;grid-row:2;font-size:clamp(18px,1.5vw,21px)}.ct-side .routes i{grid-column:2;grid-row:1/3}
 .routes a.off{cursor:default}.routes a.off b{opacity:.55}.routes a.off i{opacity:.4}.routes a.off:hover b{transform:none}.routes a.off:hover i{background:none;color:inherit}
-.qf .qg{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin-bottom:20px}
-.qf input,.qf textarea{font:400 18px var(--sans);color:var(--negro);background:transparent;border:0;border-bottom:1px solid var(--negro);border-radius:0;padding:10px 0;min-height:44px;outline:none;width:100%;-webkit-appearance:none;appearance:none}
-.qf textarea{resize:vertical;border:1px solid var(--negro);padding:12px;margin-top:2px}
-.qf input:focus{box-shadow:0 1px 0 var(--negro)}.qf textarea:focus{outline:1px solid var(--negro)}
-.qf .fld>span{color:var(--negro)}
-.qf .bad{border-color:#8A1C14!important;box-shadow:0 1px 0 #8A1C14}
-.qf .err{color:#8A1C14;margin:14px 0 0}
-.qf-end{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:24px}
-.qf-note{margin:0;font-size:14px;color:#3D3A35}
 .traelo .btn.dark:hover{background:var(--crema);color:var(--negro)}
-.qf.sent>:not(.qf-ok){display:none!important}.qf-ok{padding-top:8px}.qf-ok b{display:block;font:800 clamp(26px,2.6vw,36px)/1.1 var(--sans);letter-spacing:-.03em}.qf-ok p{margin:10px 0 0;font-size:18px}
+.ct-ph{margin:0}.ct-ph img{display:block;width:100%;height:auto;aspect-ratio:1168/880;object-fit:cover}
 @media(max-width:860px){.ct2{grid-template-columns:1fr}}
-@media(max-width:600px){.qf .qg{grid-template-columns:1fr}}
 .routes a{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(0,1.6fr) 44px;align-items:center;gap:24px;padding:22px 0;border-bottom:1px solid var(--negro);text-decoration:none;color:var(--negro)}
 .routes span{font:500 12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .routes b{font:500 clamp(19px,1.7vw,24px)/1.2 var(--sans);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .4s var(--ease)}
@@ -782,18 +772,7 @@ body.caso #caso{display:block}
 <h2 id="fitH" aria-label="Cuéntanos tu problema."><span class="fit1">Cuéntanos</span><br><span class="fit2">tu <span class="br">[</span>problema<span class="br">]</span><span class="pt" id="pt"></span></span></h2>
 <p class="s">No necesitas llegar con un brief. Podemos empezar con una conversación.</p>
 <div class="ct2">
-<form class="qf" id="qf" novalidate aria-label="Formulario de contacto">
-<div class="qg">
-<label class="fld"><span>Nombre *</span><input name="nombre" autocomplete="name" required></label>
-<label class="fld"><span>Empresa</span><input name="empresa" autocomplete="organization"></label>
-<label class="fld"><span>Correo *</span><input name="correo" type="email" autocomplete="email" required></label>
-<label class="fld"><span>Teléfono</span><input name="telefono" type="tel" autocomplete="tel"></label>
-</div>
-<label class="fld"><span>¿Qué te gustaría cambiar? *</span><textarea name="mensaje" rows="4" maxlength="1200" required></textarea></label>
-<p class="err" id="qfErr" role="alert" hidden></p>
-<div class="qf-end"><button class="btn dark" type="submit">Enviar →</button><p class="qf-note">Usaremos tus datos solo para responderte.</p></div>
-<div class="qf-ok" id="qfOk" hidden tabindex="-1"><b>Gracias. Ya lo recibimos.</b><p>Te escribiremos al correo que dejaste.</p></div>
-</form>
+<figure class="ct-ph"><img src="img/oficina-contacto.webp" alt="Oficina de LAND" loading="lazy" width="1168" height="880"></figure>
 <div class="ct-side"><p class="lbl">O escríbenos directo</p>
 <div class="routes">
 <a class="wa off" href="#contacto" aria-disabled="true" title="Número por confirmar"><span>WhatsApp</span><b>[número de WhatsApp]</b><i aria-hidden="true">→</i></a>
@@ -1339,11 +1318,7 @@ for(let i=0;i<n;i++){if(sp[i]){h+=' ';continue}let on;
  if(on)h+=esc(T[i]);else{const g=Math.random()<.18?rnd():base[i];h+='<span class="g">'+g+'</span>'}}
 el.innerHTML=h};
 new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!raf){t0=0;raf=requestAnimationFrame(frame)}else if(!vis&&raf){cancelAnimationFrame(raf);raf=0}}),{threshold:.2}).observe(el);})();
-(()=>{const f=document.getElementById('qf');if(!f)return;const er=document.getElementById('qfErr'),ok=document.getElementById('qfOk');
 document.querySelectorAll('.routes a.off').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
-f.addEventListener('submit',e=>{e.preventDefault();let bad=[];f.querySelectorAll('[required]').forEach(x=>{const v=x.value.trim(),b=!v||(x.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));x.classList.toggle('bad',b);x.setAttribute('aria-invalid',b);if(b)bad.push(x)});
-if(bad.length){er.hidden=false;er.textContent='Revisa los campos marcados: nombre, un correo válido y qué te gustaría cambiar.';bad[0].focus();return}
-er.hidden=true;f.classList.add('sent');ok.hidden=false;ok.focus()});})();
 (()=>{const h=document.getElementById('fitH');if(!h)return;const f=h.querySelector('.fit1');
 const f2=h.querySelector('.fit2');const fit=()=>{h.style.fontSize='100px';const w=Math.max(f.getBoundingClientRect().width,f2?f2.getBoundingClientRect().width:0),t=h.clientWidth;if(w>0&&t>0)h.style.fontSize=(100*t/w).toFixed(2)+'px'};
 fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit)})();
