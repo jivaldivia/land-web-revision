@@ -906,7 +906,7 @@ body.caso #caso{display:block}
 <div class="ct" id="cTxt"></div>
 </div>
 <div class="out"><div class="wrap">
-<p class="lbl">02 — Lo que cambió</p>
+<p class="lbl" id="cOutL">02 — Lo que cambió</p>
 <h2 id="cH"></h2>
 <div class="nums" id="cNums"></div>
 </div></div>
@@ -999,7 +999,11 @@ const C=[
 {id:'caso-iram',cli:'Clínica IRAM',yr:'',idea:'Exposición Solar',tag:'La piel como nunca la habías visto.',prob:'Lo que el sol le hace a la piel, convertido en arte.',img:'img/caso-iram.jpg',hi:'img/caso-iram-h.jpg',s:'jiv',
  k:['14 MM','de alcance'],h:'Una exposición que llevó la conversación sobre la piel más allá de la consulta',
  txt:['Hay cosas que el sol deja en la piel que no podemos ver a simple vista. Decidimos ponerlas a la vista de todos.','Convertimos imágenes microscópicas de la piel en obras de una exposición de arte, con pacientes de la clínica como expositores.','Lo que normalmente pertenecía al mundo de la medicina terminó expuesto en una galería de Santiago.'],
- m:[['14 MM','De alcance'],['3,5 MM','De impresiones en redes sociales'],['24','Notas en medios'],['15K','Visitas a la web']],g:['img/g-iram2.jpg','img/g-iram.jpg']}];
+ m:[['14 MM','De alcance'],['3,5 MM','De impresiones en redes sociales'],['24','Notas en medios'],['15K','Visitas a la web']],g:['img/g-iram2.jpg','img/g-iram.jpg']},
+{id:'caso-metro8m',cli:'Metro de Santiago',yr:'',idea:'8Metro',tag:'Lo que una mujer carga cuando viaja, no siempre se ve.',prob:'Lo que ellas cargan no cabe en una mochila, pero viaja con ellas cada día.',img:'img/caso-metro8m.jpg',hi:'img/caso-metro8m-h.jpg',s:'jiv',
+ k:['8M','Día Internacional de la Mujer'],ml:'02 — Los datos detrás de la campaña',h:'Tres datos que viajan todos los días en el Metro',gc:'Piezas de la campaña · pasa el cursor para ver en color',
+ txt:['En el Metro, las mujeres no solo llevan una mochila. También cargan una jornada completa que nadie ve: la primera, la segunda y muchas veces la tercera.','Para el Día Internacional de la Mujer, Metro no quiso juzgar ni confrontar. Habló desde lo que es: testigo diario de la doble jornada y de los viajes del cuidado que sostienen la ciudad.','Con datos reales y un tono respetuoso, la campaña puso a la vista ese peso invisible y lo convirtió en una invitación: compartir responsabilidades es compartir el viaje.'],
+ m:[['33%','Menos de tiempo libre tienen las mujeres que los hombres por viajes asociados al cuidado. Fuente: Encuesta Nacional sobre Uso del Tiempo (ENUT), INE'],['6 de 10','Viajes relacionados con tareas de cuidado los realizan mujeres. Fuente: Informe de Género y Movilidad 2023-2024, DTPM'],['74,7%','De las mujeres lleva sola la carga mental de gestionar el hogar. Fuente: Proyecta y ComunidadMujer, 2023']],g:['img/g-metro8m-1.jpg','img/g-metro8m-2.jpg']}];
 const P=[
 {chip:'Mi marca se parece demasiado a las demás',h:'Si puedes cambiar el logo y el aviso sigue funcionando, tenemos trabajo.',how:'Estudiaríamos qué dice tu categoría, qué valora tu audiencia y qué territorio puede ocupar legítimamente tu marca. Después convertiríamos esa diferencia en algo reconocible, no solo en algo visible.',c:2,s:'jiv'},
 {chip:'Cada vez invierto más para vender lo mismo',h:'Antes de invertir más, averigüemos dónde se pierde lo que ya inviertes.',how:'Revisaríamos el recorrido completo, desde el primer impacto hasta la conversión. No siempre hay que cambiar la pauta: a veces hay que cambiar el mensaje, la experiencia o la forma de medir.',c:3,s:'jpc'},
@@ -1261,8 +1265,9 @@ function route(){
   const T=$('#cTit');T.textContent=c.tag.replace(/[.]$/,'');const d=document.createElement('span');d.className='dot';d.textContent='.';T.append(d);
   $('#cImg').src=c.hi;$('#cImg').alt=c.cli+', '+c.idea;$('#cK').textContent=c.k[0];$('#cKl').textContent=c.k[1].charAt(0).toUpperCase()+c.k[1].slice(1);
   $('#cTxt').innerHTML=c.txt.map(t=>`<p>${esc(t)}</p>`).join('');$('#cH').innerHTML=esc(c.h)+'<span class="dot">.</span>';
+  $('#cOutL').textContent=c.ml||'02 — Lo que cambió';
   $('#cNums').innerHTML=c.m.map(x=>`<div><b>${x[0]}</b><p>${x[1]}</p></div>`).join('');
-  $('#cGal').innerHTML=c.g.map(g=>`<figure><img src="${g}" alt="Piezas y prensa del caso ${esc(c.cli)}" loading="lazy"><figcaption>Piezas y repercusión · pasa el cursor para ver en color</figcaption></figure>`).join('');
+  $('#cGal').innerHTML=c.g.map(g=>`<figure><img src="${g}" alt="Piezas y prensa del caso ${esc(c.cli)}" loading="lazy"><figcaption>${esc(c.gc||'Piezas y repercusión · pasa el cursor para ver en color')}</figcaption></figure>`).join('');
   $('#cFace').textContent='';$('#cFace').style.backgroundImage=`url('${s.img}')`;$('#cFace').style.backgroundPosition=s.fp;$('#cSocio').textContent='Habla con '+s.n;
   $('#cNext').href='#'+n.id;$('#cNextT').textContent=n.cli+' — '+n.idea+' →';
   document.body.classList.add('caso');scrollTo(0,0);
@@ -1318,7 +1323,7 @@ addEventListener('hashchange',eqRoute);eqRoute();
 // Páginas de servicio
 const STEPS=[['Investigar','Entender qué está pasando, no solo lo que parece estar pasando.'],['Conectar','Encontrar relaciones entre el negocio, las personas y su contexto.'],['Revelar','Identificar el hallazgo que permite mirar el desafío de otra manera.'],['Crear','Convertir ese hallazgo en algo que la marca pueda decir, hacer o demostrar.'],['Medir','Saber qué cambió, qué aprendimos y qué vale la pena hacer después.']];
 const SVC=[
-{k:'creatividad',img:'img/of-anillo-v2.jpg',pos:'55% 50%',n:'Creatividad',h:'Que te reconozcan antes de ver tu logo.',sub:'Creatividad publicitaria · Branding, campañas y activaciones',d:'Creamos identidades, campañas y experiencias que le dan a tu marca una manera propia de verse, hablar y actuar.',tags:['Branding','Campañas multimedios','Activaciones','Endomarketing','Diseño'],cases:['caso-accenture','caso-electricas','caso-iram','caso-cuprum'],socios:['jiv','cam'],areas:['Creatividad','Arte']},
+{k:'creatividad',img:'img/of-anillo-v2.jpg',pos:'55% 50%',n:'Creatividad',h:'Que te reconozcan antes de ver tu logo.',sub:'Creatividad publicitaria · Branding, campañas y activaciones',d:'Creamos identidades, campañas y experiencias que le dan a tu marca una manera propia de verse, hablar y actuar.',tags:['Branding','Campañas multimedios','Activaciones','Endomarketing','Diseño'],cases:['caso-accenture','caso-electricas','caso-iram','caso-cuprum','caso-metro8m'],socios:['jiv','cam'],areas:['Creatividad','Arte']},
 {k:'estrategia',img:'img/of-busca-punto-v2.jpg',pos:'55% 40%',n:'Estrategia',h:'Decidir qué hacer. Y qué no.',sub:'Estrategia de marketing, comunicación y digital',d:'Estudiamos el negocio, las personas y la categoría para encontrar dónde tiene sentido intervenir y qué decisiones pueden hacer una diferencia.',tags:['Estrategia de marketing','Estrategia comunicacional','Estrategia digital','Consultoría'],cases:[],socios:['jpc'],areas:[]},
 {k:'medios',img:'img/of-mesa-tarde-v2.jpg',pos:'50% 42%',n:'Medios',h:'Llegar a alguien es más importante que llegar a todas partes.',sub:'Planificación y compra de medios online y offline',d:'Diseñamos, planificamos y gestionamos inversiones en medios según las audiencias y los objetivos de cada marca, controlando cómo y dónde se ejecutan.',tags:['Estrategia de medios','Planificación multimedial','Compra online y offline','Control de exhibición','Informes de competencia'],cases:[],socios:[],areas:[]},
 {k:'performance',img:'img/of-warroom-v2.jpg',pos:'50% 35%',n:'Performance',h:'Que el clic no sea el final de la historia.',sub:'Performance digital · SEO, SEM y analítica web',d:'Analizamos lo que sucede antes y después de cada interacción para identificar oportunidades, optimizar la inversión y mejorar los resultados.',tags:['SEO y SEM','Analítica web','Reportes e insights'],cases:['caso-lub'],socios:['jpc'],areas:['Performance']},
