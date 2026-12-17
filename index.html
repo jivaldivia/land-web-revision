@@ -424,6 +424,9 @@ body.servicio header{background:rgba(17,17,17,.94);border-bottom-color:var(--lin
 #servicio .sub{margin:24px 0 0;font:500 14px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--suave)}
 .sv-hero{margin-top:48px;margin-bottom:24px}
 .sv-hero img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover}
+.sv-hero{position:relative}.sv-hero.v img{aspect-ratio:16/9}
+@media(max-width:760px){.sv-hero.v img{aspect-ratio:9/16;width:min(72%,320px);margin-inline:auto}}
+#svVid{position:absolute;top:0;left:max(5vw,20px);right:max(5vw,20px);width:auto;height:100%;object-fit:cover;display:block;background:var(--negro)}#svVid[hidden]{display:none}
 @media(max-width:760px){.sv-hero img{aspect-ratio:4/3}}
 .sv{display:grid;gap:0}
 .sv-b{display:grid;grid-template-columns:220px 1fr;gap:28px;padding:40px 0;border-top:1px solid var(--linea)}
@@ -816,7 +819,7 @@ body.caso #caso{display:block}
 <h1 id="svH"></h1>
 <p class="sub" id="svSub"></p>
 </div>
-<div class="wrap sv-hero"><img id="svImg" alt="" loading="lazy"></div>
+<div class="wrap sv-hero"><img id="svImg" alt="" loading="lazy"><video id="svVid" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" hidden></video></div>
 <div class="wrap sv">
 <div class="sv-b"><p class="lbl">01 — Qué hacemos</p><div><p class="sv-d" id="svD"></p><div class="sv-tags" id="svTags"></div></div></div>
 <div class="sv-b"><p class="lbl">02 — Cómo trabajamos</p><ol class="sv-steps" id="svSteps"></ol></div>
@@ -1319,13 +1322,14 @@ const SVC=[
 {k:'estrategia',img:'img/of-busca-punto-v2.jpg',pos:'55% 40%',n:'Estrategia',h:'Decidir qué hacer. Y qué no.',sub:'Estrategia de marketing, comunicación y digital',d:'Estudiamos el negocio, las personas y la categoría para encontrar dónde tiene sentido intervenir y qué decisiones pueden hacer una diferencia.',tags:['Estrategia de marketing','Estrategia comunicacional','Estrategia digital','Consultoría'],cases:[],socios:['jpc'],areas:[]},
 {k:'medios',img:'img/of-mesa-tarde-v2.jpg',pos:'50% 42%',n:'Medios',h:'Llegar a alguien es más importante que llegar a todas partes.',sub:'Planificación y compra de medios online y offline',d:'Diseñamos, planificamos y gestionamos inversiones en medios según las audiencias y los objetivos de cada marca, controlando cómo y dónde se ejecutan.',tags:['Estrategia de medios','Planificación multimedial','Compra online y offline','Control de exhibición','Informes de competencia'],cases:[],socios:[],areas:[]},
 {k:'performance',img:'img/of-warroom-v2.jpg',pos:'50% 35%',n:'Performance',h:'Que el clic no sea el final de la historia.',sub:'Performance digital · SEO, SEM y analítica web',d:'Analizamos lo que sucede antes y después de cada interacción para identificar oportunidades, optimizar la inversión y mejorar los resultados.',tags:['SEO y SEM','Analítica web','Reportes e insights'],cases:['caso-lub'],socios:['jpc'],areas:['Performance']},
-{k:'social-media',img:'img/of-bebold-v2.jpg',pos:'50% 38%',n:'Social Media',h:'Estar en la conversación, no solo en el feed.',sub:'Gestión de redes sociales y contenido',d:'Creamos, publicamos y gestionamos contenido para que tu marca tenga una voz propia en redes sociales y converse con su comunidad todos los días.',tags:['Estrategia de contenidos','Community management','Producción de contenido','Creadores de contenido','Reportes de comunidad'],cases:[],socios:[],areas:['Redes sociales']}];
+{k:'social-media',img:'img/rrss-reels.jpg',pos:'50% 50%',vid:'img/rrss-reels.mp4',n:'Social Media',h:'Estar en la conversación, no solo en el feed.',sub:'Gestión de redes sociales y contenido',d:'Creamos, publicamos y gestionamos contenido para que tu marca tenga una voz propia en redes sociales y converse con su comunidad todos los días.',tags:['Estrategia de contenidos','Community management','Producción de contenido','Creadores de contenido','Reportes de comunidad'],cases:[],socios:[],areas:['Redes sociales']}];
 function svRoute(){const h=location.hash.slice(1),m=h.match(/^servicio-(.+)$/),sv=m&&SVC.find(x=>x.k===m[1]),was=document.body.classList.contains('servicio');
   document.body.classList.toggle('servicio',!!sv);
-  if(!sv){if(was&&h){requestAnimationFrame(()=>{const el=document.getElementById(h);if(el)el.scrollIntoView()})}return}
+  if(!sv){const vv=document.querySelector('#svVid');if(vv)vv.pause();if(was&&h){requestAnimationFrame(()=>{const el=document.getElementById(h);if(el)el.scrollIntoView()})}return}
   const q=x=>document.querySelector(x);
   q('#svLbl').textContent='Qué hacemos · '+sv.n;q('#svH').innerHTML=esc(sv.h.replace(/[.]$/,''))+'<span class="dot">.</span>';q('#svSub').textContent=sv.sub;
-  q('#svD').textContent=sv.d;const im=q('#svImg');im.src=sv.img;im.style.objectPosition=sv.pos;im.alt='Oficina de LAND';q('#svTags').innerHTML=sv.tags.map(t=>`<span>${esc(t)}</span>`).join('');
+  q('#svD').textContent=sv.d;const im=q('#svImg');im.src=sv.img;im.style.objectPosition=sv.pos;im.alt=sv.vid?'Reels producidos por LAND para sus clientes':'Oficina de LAND';
+  const vv=q('#svVid'),okV=sv.vid&&innerWidth>760&&!RM;im.parentElement.classList.toggle('v',!!sv.vid);vv.hidden=!okV;if(okV){vv.poster=sv.img;if(vv.getAttribute('src')!==sv.vid)vv.src=sv.vid;const pp=vv.play();if(pp&&pp.catch)pp.catch(()=>{vv.hidden=true})}else{vv.pause()}q('#svTags').innerHTML=sv.tags.map(t=>`<span>${esc(t)}</span>`).join('');
   q('#svSteps').innerHTML=STEPS.map(([a,b])=>`<li><div><b>${a}</b>${b}</div></li>`).join('');
   const cs=sv.cases.map(id=>C.find(c=>c.id===id)).filter(Boolean);
   q('#svCases').innerHTML=cs.length?cs.map(c=>`<a class="sv-case" href="#${c.id}"><img src="${c.img}" alt="${esc(c.cli)}" loading="lazy"><b>${esc(c.cli)}</b><span>${esc(c.idea)}<em>${esc(c.k[0])}</em></span></a>`).join(''):'<p class="pd">[Casos de esta disciplina por asignar]</p>';
