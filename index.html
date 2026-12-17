@@ -1336,7 +1336,7 @@ function svRoute(){const h=location.hash.slice(1),m=h.match(/^servicio-(.+)$/),s
   q('#svD').textContent=sv.d;const im=q('#svImg');im.src=sv.img;im.style.objectPosition=sv.pos;im.alt=sv.vid?'Reels producidos por LAND para sus clientes':'Oficina de LAND';
   const vv=q('#svVid'),okV=sv.vid&&innerWidth>760&&!RM;im.parentElement.classList.toggle('v',!!sv.vid);vv.hidden=!okV;if(okV){vv.poster=sv.img;if(vv.getAttribute('src')!==sv.vid)vv.src=sv.vid;const pp=vv.play();if(pp&&pp.catch)pp.catch(()=>{vv.hidden=true})}else{vv.pause()}q('#svTags').innerHTML=sv.tags.map(t=>`<span>${esc(t)}</span>`).join('');
   q('#svSteps').innerHTML=STEPS.map(([a,b])=>`<li><div><b>${a}</b>${b}</div></li>`).join('');
-  const cs=sv.cases.map(id=>C.find(c=>c.id===id)).filter(Boolean);
+  const cs=C.filter(c=>sv.cases.includes(c.id));
   q('#svCases').innerHTML=cs.length?cs.map(c=>`<a class="sv-case" href="#${c.id}"><img src="${c.img}" alt="${esc(c.cli)}" loading="lazy"><b>${esc(c.cli)}</b><span>${esc(c.idea)}<em>${esc(c.k[0])}</em></span></a>`).join(''):'<p class="pd">[Casos de esta disciplina por asignar]</p>';
   const ppl=[...sv.socios.map(id=>({n:S[id].n,r:S[id].r,img:S[id].img,i:S[id].i})),...TEAM.filter(t=>sv.areas.includes(t.a))];
   q('#svPeople').innerHTML=ppl.length?ppl.map(x=>`<div class="sv-p"><span class="c" ${x.img?`style="background-image:url('${x.img}')"`:''}>${x.img?'':esc(x.i||'')}</span><div><b>${esc(x.n)}</b><small>${esc(x.r)}</small></div></div>`).join(''):'<p class="pd">[Equipo de esta disciplina por definir]</p>';
