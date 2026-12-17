@@ -461,8 +461,10 @@ body.servicio header{background:rgba(17,17,17,.94);border-bottom-color:var(--lin
 .pause.sat{--rx:53.58%;--ry:49.15%;--rw:12%}
 .pause.sat picture{display:block}
 .pause.sat img{display:block;height:auto;aspect-ratio:1280/650;transform:none;filter:none}
-.satv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s}.satv.on{opacity:1}
-@media(max-width:760px),(prefers-reduced-motion:reduce){.satv{display:none}}
+.pause.sat img{transform-origin:var(--rx) var(--ry);will-change:transform}
+.pause.sat.in img{animation:satz 12s cubic-bezier(.22,.6,.3,1) both}
+@keyframes satz{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.pause.sat.in img{animation:none}}
 .pin{position:absolute;left:var(--rx);top:var(--ry);width:var(--rw);aspect-ratio:1;transform:translate(-50%,-50%)}
 .pin .r{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0}
 .pause.sat.in.vend .pin .r{animation:tup .7s cubic-bezier(.34,1.56,.64,1) .05s both}
@@ -720,7 +722,7 @@ body.caso #caso{display:block}
 </div>
 </section></div>
 
-<figure class="pause sat rv" aria-label="Santiago visto desde el satélite, con la ubicación de LAND"><picture><source media="(min-width:761px) and (prefers-reduced-motion:no-preference)" srcset="img/santiago-zoom-inicio-v2.jpg"><img src="img/santiago-zoom-final-v2.jpg" alt="Santiago de Chile visto desde un satélite, con la ubicación de la agencia LAND en Las Condes" loading="lazy" width="1280" height="650"></picture><video class="satv" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" data-src="img/santiago-zoom-v2.mp4"></video><span class="pin" aria-hidden="true"><i class="w"></i><i class="w"></i><i class="w"></i><svg class="r" viewBox="0 0 216 216"><circle cx="108" cy="108" r="97.75" fill="none" stroke="#FCCE01" stroke-width="20.5"/></svg></span><p class="sat-q">Desde arriba se ve distinto.<em>Desde <span class="br">[</span>aquí<span class="br">]</span>, también<span class="dot">.</span></em></p><figcaption><span>Las Condes, Santiago</span><small>33°24′51″S · 70°35′05″W</small></figcaption></figure>
+<figure class="pause sat rv" aria-label="Santiago visto desde el satélite, con la ubicación de LAND"><picture><img src="img/santiago-zoom-final-v2.jpg" alt="Santiago de Chile visto desde un satélite, con la ubicación de la agencia LAND en Las Condes" loading="lazy" width="1280" height="650"></picture><span class="pin" aria-hidden="true"><i class="w"></i><i class="w"></i><i class="w"></i><svg class="r" viewBox="0 0 216 216"><circle cx="108" cy="108" r="97.75" fill="none" stroke="#FCCE01" stroke-width="20.5"/></svg></span><p class="sat-q">Desde arriba se ve distinto.<em>Desde <span class="br">[</span>aquí<span class="br">]</span>, también<span class="dot">.</span></em></p><figcaption><span>Las Condes, Santiago</span><small>33°24′51″S · 70°35′05″W</small></figcaption></figure>
 
 <section class="areas" id="areas">
 <div class="wrap g">
@@ -964,8 +966,15 @@ const S={jiv:{n:'Juan Ignacio Valdivia I.',r:'Director General Creativo',i:'JI',
  cv:['2017 – hoy|Socio y Director General Creativo · LAND','2007 – hoy|Docente, Taller de Publicidad · Escuela de Publicidad, Universidad del Desarrollo','2001 – 2017|Socio y Director Creativo Ejecutivo · Larraín & Asociados','2000 – 2001|Redactor Creativo · OgilvyOne','1999 – 2000|Redactor Creativo · Dittborn & Unzueta','1996 – 1999|Redactor Creativo · Euro RSCG'],
  edu:['Publicista, mención Creatividad · Universidad del Pacífico','Diplomado en Marketing Digital · Universidad Adolfo Ibáñez (2017)','Curso de Consumer Insights y Planning · Consume Truth (2020)','Curso de Métricas Digitales · Universidad del Desarrollo (2019)','Curso de Marketing Estratégico · Pontificia Universidad Católica de Chile (2000)'],
  rec:['Premios Effie Chile, también como jurado','Finalista en El Chupete, festival de publicidad y comunicación infantil (España)']},
-cam:{n:'Carlos Amenábar M.',r:'Head of Art',i:'CA',img:'img/socio-ca.jpg',fp:'65% 0%',t:'¿Cómo hacemos visible algo que la marca todavía no ha sabido expresar?'},
-jpc:{n:'Juan Pedro Calderón A.',r:'Director Estratégico y Digital',i:'JP',img:'img/socio-jp.jpg',fp:'35% 0%',t:'¿Estamos midiendo lo que importa o lo que resulta más fácil medir?'},
+cam:{n:'Carlos Amenábar M.',r:'Head of Art',i:'CA',img:'img/socio-ca.jpg',fp:'65% 0%',t:'¿Cómo hacemos visible algo que la marca todavía no ha sabido expresar?',
+ bio:'Publicista con mención en Diseño Gráfico y director de arte desde 1997. Ha diseñado campañas, piezas editoriales, digitales, de branding y marketing directo para marcas como Clínica Santa María, AFP Cuprum, Holiday Inn Express, Glam&Co, Parque del Recuerdo, Universidad del Desarrollo e Isapre Vida Tres.',
+ cv:['2017 – hoy|Socio y Head of Art · LAND','2014 – 2017|Socio y Director de Arte · Larraín & Asociados','2001 – 2014|Director de Arte · Larraín & Asociados','1999 – 2001|Director de Arte · Design Direct','1997 – 1999|Director de Arte Junior · OgilvyOne','1995 – 1997|Productor Gráfico · Northcote Ogilvy & Mather','1993 – 1996|Ayudante, Taller de Diseño · Escuela de Comunicación Mónica Herrera'],
+ edu:['Publicista, mención Diseño Gráfico · Escuela de Comunicación Mónica Herrera (1994)','Taller aplicado de creación de agentes de IA (2026)','Curso de Dirección de Arte «Diseño que late» (2023)']},
+jpc:{n:'Juan Pedro Calderón A.',r:'Data & Planning',i:'JP',img:'img/socio-jp.jpg',fp:'35% 0%',t:'¿Estamos midiendo lo que importa o lo que resulta más fácil medir?',
+ bio:'Estratega de marketing. Lleva más de veinte años entre Chile y el Reino Unido tratando de entender por qué algunas marcas crecen y otras no. En LAND trabaja donde los datos y la planificación se encuentran con la creatividad. También asesora a empresas en marca, planificación, marketing digital y performance.',
+ cv:['Hoy|Socio, Data & Planning · LAND','2011 – 2017|Cofundador · UP Media','Marketing Manager · Forward Internet Group, Londres','Head of Marketing · Copec'],
+ edu:['Ingeniero Comercial · Pontificia Universidad Católica de Chile','MBA · Imperial College London'],
+ rec:['Google Partners All-Stars, tres veces, con UP Media']},
 mmg:{n:'Mauricio Molina G.',r:'Director de Finanzas',i:'MM',img:'img/socio-mm.jpg',fp:'59% 0%',t:'¿Cómo hacemos que una buena decisión creativa sea también una buena decisión de negocio?'}};
 const C=[
 {id:'caso-accenture',cli:'Accenture',yr:'2019',idea:'Unleash the Impossible',tag:'Lo imposible también puede ser noticia.',prob:'Una misión a Marte que terminó con un meteorito en manos del Presidente.',img:'img/caso-astro.jpg',hi:'img/caso-astro.jpg',s:'jiv',
@@ -1399,19 +1408,8 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){document.querySelecto
 <script>(()=>{const c=document.getElementById('cue');if(!c)return;const u=()=>{const d=document.documentElement,left=d.scrollHeight-(scrollY+innerHeight),open=document.body.classList.contains('sp-open');const hs=document.getElementById('casos');let inHs=false;if(hs&&getComputedStyle(hs).height!=='auto'){const r=hs.getBoundingClientRect();inHs=r.top<innerHeight*.5&&r.bottom>innerHeight*.5&&innerWidth>760}c.classList.toggle('off',scrollY>innerHeight*.3||left<innerHeight*.9||open||inHs||location.hash.length>1)};addEventListener('scroll',u,{passive:true});addEventListener('resize',u);addEventListener('hashchange',()=>setTimeout(u,300));u();c.addEventListener('click',e=>{e.preventDefault();scrollBy({top:innerHeight*.85,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})})();</script>
 <script>
 /* ===== Versión C: un solo punto recorre la página ===== */
-/* ---------- mapa: zoom satelital, se reproduce al entrar en pantalla y queda en el anillo ---------- */
-(()=>{const f=document.querySelector('.pause.sat'),v=f&&f.querySelector('.satv');if(!f||!v)return;
- const fin=()=>{f.classList.add('vend');f.dispatchEvent(new Event('satend'))};
- const vid=()=>innerWidth>760&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
- if(!vid()){fin();return}
- v.defaultPlaybackRate=v.playbackRate=1.35;v.addEventListener('loadedmetadata',()=>{v.playbackRate=1.35});
- v.addEventListener('playing',()=>v.classList.add('on'));v.addEventListener('ended',fin);
- const near=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!v.src){v.src=v.dataset.src;v.preload='auto';near.disconnect()}},{rootMargin:'800px 0px'});near.observe(f);
- const io=new IntersectionObserver(es=>{const e=es[0];
-  if(e.isIntersecting&&e.intersectionRatio>=.45){if(!f.classList.contains('vend')&&v.paused){if(!v.src)v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(fin)}}
-  else if(e.intersectionRatio===0){v.pause();if(f.classList.contains('vend')&&e.boundingClientRect.top>0){f.classList.remove('vend');v.currentTime=0}}},{threshold:[0,.45]});
- io.observe(f);
-})();
+/* ---------- mapa: imagen fija de Las Condes con acercamiento lento; el anillo aparece al entrar ---------- */
+(()=>{const f=document.querySelector('.pause.sat');if(f)f.classList.add('vend')})();
 (()=>{
 const RMq=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const desk=()=>innerWidth>760&&!RMq;
