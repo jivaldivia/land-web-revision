@@ -343,6 +343,7 @@ body.equipo #equipo{display:block}
 .eqg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:48px 32px;margin-top:44px}
 .eqp{position:relative}
 .eqp .ci{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--negro)}
+.eqp:not(.ni):not(.ph) .ci{background:#EDEDED}
 .eqp .ci img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:transform .8s var(--ease)}
 .eqp:hover .ci img{transform:scale(1.06)}
 .eqp svg{position:absolute;left:-8px;top:-8px;width:calc(100% + 16px);aspect-ratio:1;transform:rotate(-90deg);pointer-events:none}
@@ -1296,17 +1297,17 @@ const TEAM=[
 {a:'Arte',n:'Edu',i:'ES',r:'Director de Arte'},
 {a:'Creatividad',n:'Feli',i:'FG',r:'Supervisor Creativo'},
 {a:'Cuentas',n:'Marce',i:'MP',r:'Directora de Cuentas'},
-{a:'Cuentas',n:'Mari',i:'MR',r:'Supervisora de Cuentas'},
+{a:'Cuentas',n:'Mari',i:'MR',r:'Supervisora de Cuentas',img:'img/equipo-mari.jpg'},
 {a:'Cuentas',n:'Sol',i:'SU',r:'Ejecutiva de Cuentas'},
 {a:'Redes sociales',n:'Maried',i:'M',r:'Social Media Manager'},
-{a:'Redes sociales',n:'Jose',i:'JC',r:'Community Manager'},
+{a:'Redes sociales',n:'Jose',i:'JC',r:'Community Manager',img:'img/equipo-jose.jpg'},
 {a:'Redes sociales',n:'Su',i:'SB',r:'Community Manager'},
 {a:'Redes sociales',n:'Guille',i:'GC',r:'Community Manager'},
 {a:'Redes sociales',n:'Deli',i:'D',r:'Content Creator'},
 {a:'Redes sociales',n:'Juanpi',i:'JP',r:'Content Creator · Audiovisual'},
 {a:'Performance',n:'Ale',i:'AM',r:'Directora de Performance'},
 {a:'Performance',n:'Fran',i:'FM',r:'Analista de Performance'},
-{a:'Performance',n:'Feli',i:'FP',r:'Analista de Performance'},
+{a:'Performance',n:'Feli',i:'FP',r:'Analista de Performance',img:'img/equipo-feli-performance.jpg'},
 {a:'Performance',n:'Seba',i:'SA',r:'Analista de Performance'},
 {a:'Performance',n:'Seba',i:'SZ',r:'Analista de Performance'},
 {a:'Desarrollo',n:'Pancho',i:'PZ',r:'Director de Desarrollo'},
